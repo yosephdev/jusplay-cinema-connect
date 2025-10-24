@@ -2,6 +2,10 @@
 
 A modern streaming platform built with React, TypeScript, and Vite. Features TV series browsing, advanced search, user favorites, watch progress tracking, and admin dashboard.
 
+**[🚀 Try Live Demo](https://jusplay.netlify.app/)**
+
+![JustPlay App Preview](/jusplay-preview.png)
+
 ## ✨ Features
 
 - 🎥 **Movie & TV Series Browsing** - Comprehensive media library with TMDB integration
@@ -35,20 +39,26 @@ A modern streaming platform built with React, TypeScript, and Vite. Features TV 
 2. **Install dependencies**
    ```bash
    npm install
+   # or
+   bun install
    ```
 
 3. **Environment Setup**
    Create a `.env` file in the root directory:
    ```env
-   VITE_SUPABASE_URL=your_supabase_url
-   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
    VITE_TMDB_API_KEY=your_tmdb_api_key
    VITE_TMDB_ACCESS_TOKEN=your_tmdb_access_token
+   VITE_RAILWAY_DATABASE_URL=your_railway_database_url
+   VITE_STRIPE_PUBLIC_KEY=your_stripe_public_key
+   VITE_MPESA_SHORTCODE=your_mpesa_shortcode
+   VITE_MPESA_PASSKEY=your_mpesa_passkey
    ```
 
 4. **Start development server**
    ```bash
    npm run dev
+   # or
+   bun run dev
    ```
 
 ## 📦 Available Scripts
@@ -60,36 +70,49 @@ A modern streaming platform built with React, TypeScript, and Vite. Features TV 
 
 ## 🌐 Deployment
 
-### Vercel (Recommended)
+### Netlify (Recommended)
 
-1. **Deploy to Vercel**
-   ```bash
-   npm install -g vercel
-   vercel
-   ```
+1. **One-Click Deploy**
+   
+   [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/yosephdev/jusplay-cinema-connect)
 
-2. **Add Environment Variables**
-   In Vercel dashboard, add your environment variables:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY` 
+2. **Manual Deploy**
+   - Connect your GitHub repository to Netlify
+   - Build command: `bun run build` or `npm run build`
+   - Publish directory: `dist`
+
+3. **Add Environment Variables**
+   In Netlify dashboard (Site settings → Environment variables), add:
    - `VITE_TMDB_API_KEY`
    - `VITE_TMDB_ACCESS_TOKEN`
+   - (Optional) `VITE_STRIPE_PUBLIC_KEY`
+   - (Optional) `VITE_MPESA_SHORTCODE`
+   - (Optional) `VITE_MPESA_PASSKEY`
+
+4. **Deploy**
+   - Push to your main branch
+   - Netlify will automatically build and deploy
 
 ## 🗄️ Database Schema
 
-The application uses PostgreSQL with the following main tables:
+The application uses PostgreSQL (Railway) with the following main tables:
 
 - **users** - User account management
 - **watch_progress** - Video progress tracking
 - **user_favorites** - User favorite movies/shows
+- **subscription_plans** - Region-based subscription tiers
+- **regions** - Geographic regions with currency settings
+- **user_preferences** - User playback and download preferences
+- **user_downloads** - Offline download tracking
 
 ## 🔐 Security Features
 
 - ✅ TMDB-only data integration (no external video URLs)
-- ✅ Secure authentication with Supabase
 - ✅ Input validation and sanitization
-- ✅ Protected admin routes
 - ✅ Environment variable management
+- ✅ Secure payment processing (Stripe, M-Pesa)
+- ✅ CORS protection
+- ✅ Rate limiting on API calls
 
 ## 📖 API Documentation
 
@@ -99,10 +122,11 @@ The application uses PostgreSQL with the following main tables:
 - Search: `/search/multi`
 - Genres: `/genre/movie/list`, `/genre/tv/list`
 
-### Authentication
-- Powered by Supabase Auth
-- JWT token-based authentication
-- Social login support
+### Payment Methods
+- **Card Payments**: Stripe integration
+- **Mobile Money**: M-Pesa support (Kenya)
+- **UPI**: Indian payment method support
+- **Carrier Billing**: Direct carrier charging
 
 ## 🤝 Contributing
 
@@ -119,9 +143,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙏 Acknowledgments
 
 - [TMDB](https://www.themoviedb.org/) for movie/TV data
-- [Supabase](https://supabase.com/) for authentication and database
+- [Railway](https://railway.app/) for PostgreSQL database hosting
+- [Netlify](https://www.netlify.com/) for deployment and hosting
 - [shadcn/ui](https://ui.shadcn.com/) for UI components
-- [VidkingPlayer](https://vidking.net/) for video streaming
+- [Stripe](https://stripe.com/) for payment processing
 
 ---
 
