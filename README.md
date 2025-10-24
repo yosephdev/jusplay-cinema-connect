@@ -1,10 +1,10 @@
 # 🎬 JusPlay Cinema Connect
 
-A modern streaming platform built with React, TypeScript, and Vite. Features TV series browsing, advanced search, user favorites, watch progress tracking, and admin dashboard.
+A modern streaming platform built with React, TypeScript, and Vite. Features TV series browsing, advanced search, user favorites, watch progress tracking, and subscription management.
 
 **[🚀 Try Live Demo](https://jusplay.netlify.app/)**
 
-![JustPlay App Preview](/jusplay-preview.png)
+![JusPlay App Preview](./jusplay-preview.png)
 
 ## ✨ Features
 
@@ -13,8 +13,8 @@ A modern streaming platform built with React, TypeScript, and Vite. Features TV 
 - ⭐ **User Favorites** - Save and manage favorite movies and shows
 - 📺 **Watch Progress** - Track viewing progress across devices
 - 🎯 **Season/Episode Navigation** - Complete TV series experience
-- 👥 **Admin Dashboard** - User management and analytics
-- 🔐 **Authentication** - Secure user accounts with Supabase
+- � **Subscription Plans** - Region-based pricing and plans
+- � **Download Manager** - Offline viewing support
 - 📱 **Responsive Design** - Works on desktop, tablet, and mobile
 - 🎨 **Modern UI** - Built with Tailwind CSS and shadcn/ui components
 
@@ -23,10 +23,10 @@ A modern streaming platform built with React, TypeScript, and Vite. Features TV 
 - **Frontend**: React 18, TypeScript, Vite
 - **Styling**: Tailwind CSS, shadcn/ui components
 - **Database**: PostgreSQL (Railway)
-- **Authentication**: Supabase Auth
 - **API**: TMDB (The Movie Database)
-- **Video Player**: VidkingPlayer integration
-- **Deployment**: Vercel
+- **Video Player**: Custom HLS player with quality selection
+- **Payments**: Stripe, M-Pesa, UPI integration
+- **Deployment**: Netlify
 
 ## 🛠️ Installation
 
