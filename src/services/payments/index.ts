@@ -35,7 +35,7 @@ export class PaymentService {
     const { phoneNumber, provider } = details;
 
     switch (provider.toLowerCase()) {
-      case 'mpesa':
+      case 'mpesa': {
         const response = await fetch('/api/mpesa/stkPush', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -47,6 +47,7 @@ export class PaymentService {
           })
         });
         return await response.json();
+      }
 
       // Add other mobile money providers
       default:

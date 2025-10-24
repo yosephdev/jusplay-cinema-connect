@@ -96,7 +96,8 @@ export const VideoPlayer = ({ contentId, autoPlay = false, startTime = 0 }: Vide
 
     const trackProgress = async () => {
       try {
-        await supabase.from('viewing_history').upsert({
+        // TODO: Save viewing history to Railway database
+        const progressData = {
           content_id: contentId,
           progress_seconds: Math.floor(videoRef.current?.currentTime || 0),
           total_seconds: Math.floor(videoRef.current?.duration || 0),
@@ -106,7 +107,10 @@ export const VideoPlayer = ({ contentId, autoPlay = false, startTime = 0 }: Vide
             networkType: (navigator as any).connection?.type,
             networkSpeed: networkSpeed
           }
-        });
+        };
+        
+        // Store in localStorage for now
+        localStorage.setItem(`progress_${contentId}`, JSON.stringify(progressData));
       } catch (error) {
         console.error('Error tracking progress:', error);
       }
