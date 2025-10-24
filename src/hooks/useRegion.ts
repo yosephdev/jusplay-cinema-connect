@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
 
 interface RegionData {
   cdnEndpoint: string;
@@ -11,21 +10,21 @@ interface RegionData {
 export function useRegion() {
   const [region, setRegion] = useState<RegionData>({
     cdnEndpoint: 'https://cdn.default.com',
-    currency: 'USD',
-    symbol: '$',
+    currency: 'ETB',
+    symbol: 'Br',
     language: 'en'
   });
 
   useEffect(() => {
     const getRegionData = async () => {
-      const { data } = await supabase
-        .from('regions')
-        .select('*')
-        .single();
-
-      if (data) {
-        setRegion(data);
-      }
+      // TODO: Fetch region data from Railway database
+      // For now, using Ethiopian defaults
+      setRegion({
+        cdnEndpoint: 'https://cdn.default.com',
+        currency: 'ETB',
+        symbol: 'Br',
+        language: 'en'
+      });
     };
 
     getRegionData();

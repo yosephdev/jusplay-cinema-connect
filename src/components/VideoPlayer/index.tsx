@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import Hls from 'hls.js';
-import { supabase } from '@/lib/supabase';
 import { useRegion } from '@/hooks/useRegion';
 import { useUserPreferences } from '@/hooks/useUserPreferences';
 import { VideoControls } from './VideoControls';
@@ -26,13 +25,8 @@ export const VideoPlayer = ({ contentId, autoPlay = false, startTime = 0 }: Vide
       if (!videoRef.current) return;
 
       try {
-        // Get content metadata
-        const { data: content } = await supabase
-          .from('content')
-          .select('*')
-          .eq('id', contentId)
-          .single();
-
+        // TODO: Fetch content metadata from Railway API
+        // For now, use direct manifest URL
         const manifestUrl = `${cdnEndpoint}/content/${contentId}/master.m3u8`;
 
         if (Hls.isSupported()) {

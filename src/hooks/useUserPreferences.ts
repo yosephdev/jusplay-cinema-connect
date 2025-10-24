@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/hooks/useAuth';
 
 interface UserPreferences {
@@ -22,16 +21,12 @@ export function useUserPreferences() {
 
   useEffect(() => {
     if (user) {
-      supabase
-        .from('user_preferences')
-        .select('*')
-        .eq('user_id', user.id)
-        .single()
-        .then(({ data }) => {
-          if (data) {
-            setPreferences(data);
-          }
-        });
+      // TODO: Fetch user preferences from Railway database
+      // For now, using default preferences
+      const storedPreferences = localStorage.getItem(`preferences_${user.id}`);
+      if (storedPreferences) {
+        setPreferences(JSON.parse(storedPreferences));
+      }
     }
   }, [user]);
 

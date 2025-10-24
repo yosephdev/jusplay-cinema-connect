@@ -1,5 +1,4 @@
 import { loadStripe } from '@stripe/stripe-js';
-import { supabase } from '@/lib/supabase';
 import { config } from '@/config/environment';
 
 interface PaymentMethod {
@@ -58,26 +57,15 @@ export class PaymentService {
   private static async processCarrierBilling(amount: number, details: any) {
     const { carrier, phoneNumber } = details;
 
-    // Verify carrier bundle
-    const { data: bundle } = await supabase
-      .from('carrier_bundles')
-      .select('*')
-      .eq('carrier_id', carrier)
-      .eq('price', amount)
-      .single();
-
-    if (!bundle) {
-      throw new Error('Invalid carrier bundle');
-    }
-
-    // Initialize carrier billing
+    // TODO: Verify carrier bundle from Railway database
+    // For now, proceed with carrier billing
     const response = await fetch('/api/carrier/charge', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         carrier,
         phoneNumber,
-        bundleId: bundle.id
+        amount
       })
     });
 
@@ -103,11 +91,16 @@ export class PaymentService {
   private static async processCardPayment(amount: number, currency: string, details: any) {
     const stripe = await loadStripe(config.payments.stripe.publicKey);
     
-    const { data: paymentIntent } = await supabase.functions.invoke('create-payment-intent', {
-      body: { amount, currency }
+    // TODO: Create payment intent via your Railway API endpoint
+    const response = await fetch('/api/payments/create-intent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount, currency })
     });
+    
+    const { clientSecret } = await response.json();
 
-    return stripe.confirmCardPayment(paymentIntent.client_secret, {
+    return stripe?.confirmCardPayment(clientSecret, {
       payment_method: {
         card: details.card,
         billing_details: details.billingDetails

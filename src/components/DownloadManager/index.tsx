@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useUserPreferences } from '@/hooks/useUserPreferences';
-import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { toast } from 'sonner';
@@ -23,20 +22,11 @@ export const DownloadManager = () => {
   const [availableStorage, setAvailableStorage] = useState<number | null>(null);
 
   useEffect(() => {
-    // Load existing downloads
+    // Load existing downloads from IndexedDB
     const loadDownloads = async () => {
-      const { data } = await supabase
-        .from('user_downloads')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (data) {
-        setDownloads(data.map(item => ({
-          ...item,
-          progress: 0,
-          status: 'queued'
-        })));
-      }
+      const db = await openDownloadsDB();
+      // TODO: Load downloads from IndexedDB or Railway database
+      setDownloads([]);
     };
 
     loadDownloads();
@@ -82,14 +72,9 @@ export const DownloadManager = () => {
         )
       );
 
-      // Get download URL
-      const { data: content } = await supabase
-        .from('content')
-        .select('download_urls')
-        .eq('id', item.contentId)
-        .single();
-
-      const downloadUrl = content.download_urls[downloadQuality];
+      // Get download URL from API
+      // TODO: Fetch download URL from Railway API
+      const downloadUrl = `/api/content/${item.contentId}/download?quality=${downloadQuality}`;
 
       // Use Background Fetch API if available
       if ('BackgroundFetchManager' in window) {
